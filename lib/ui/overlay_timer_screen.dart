@@ -132,7 +132,13 @@ class _OverlayTimerScreenState extends State<OverlayTimerScreen> {
     if (_elapsedSeconds % intervalSeconds != 0) {
       return;
     }
-    await _audioPlayer.play(AssetSource('sounds/alert.wav'), volume: 1.0);
+    final count = _elapsedSeconds ~/ intervalSeconds;
+    for (var i = 0; i < count; i++) {
+      await _audioPlayer.play(AssetSource('sounds/alert.wav'), volume: 1.0);
+      if (i < count - 1) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+    }
   }
 
   void _pollScreenEvent() {
